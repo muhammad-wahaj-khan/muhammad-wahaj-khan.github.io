@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Wahaj Qamar Khan | GIS and Python Automation</title>
+<meta name="description" content="A satellite pass over a GIS career: Python (ArcPy) automation, geodatabases, 3+ years in Saudi Arabia, and flood hazard work from Hunza to the Punjab plains.">
+<meta name="theme-color" content="#dfe6e7">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Muhammad Wahaj Qamar Khan | GIS and Python Automation">
+<meta property="og:description" content="Follow a satellite over the real ground of my GIS career, and find the errors hidden in 48 parcels.">
+<meta property="og:url" content="https://muhammad-wahaj-khan.github.io/">
+<meta property="og:image" content="https://muhammad-wahaj-khan.github.io/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="3D relief map of northern Pakistan with a satellite scanning a strip of the Karakoram">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://muhammad-wahaj-khan.github.io/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#record">Skip to the experience summary</a>
+<header class="top">
+  <a class="brand" href="#start">Wahaj Khan</a>
+  <nav aria-label="Main">
+    <a href="#automation">Automation</a>
+    <a href="#journey">Journey</a>
+    <a href="#record">Experience</a>
+    <a class="li" href="https://www.linkedin.com/in/muhammad-wahaj-qamar-khan-3b78a379/" target="_blank" rel="noopener">LinkedIn</a>
+  </nav>
+</header>
+
+<main>
+<div class="stage" id="start">
+  <div class="map" id="map">
+    <picture class="poster">
+      <source media="(max-width: 860px)" srcset="poster-m.webp">
+      <img src="poster.webp" alt="3D relief map of northern Pakistan, from the Karakoram down to the Punjab plains">
+    </picture>
+    <canvas id="gl" tabindex="0" role="img" aria-label="3D terrain map. Use the arrow keys to turn it and plus or minus to zoom."></canvas>
+    <div class="labels" id="labels" aria-hidden="true"></div>
+    <div class="tools" id="tools" hidden>
+      <fieldset class="layers">
+        <legend>Satellite strip shows</legend>
+        <label><input type="radio" name="layer" value="true"><span>True colour</span></label>
+        <label><input type="radio" name="layer" value="721"><span>False colour</span></label>
+        <label><input type="radio" name="layer" value="slope"><span>Slope</span></label>
+        <label><input type="radio" name="layer" value="contour"><span>Contours</span></label>
+      <p class="lgd" id="key"></p>
+      </fieldset>
+      <div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">&minus;</button></div>
+    </div>
+    <div class="scale" id="scale" aria-hidden="true" hidden><svg id="north" viewBox="0 0 24 34" width="24" height="34"><path d="M12 11 19 32 12 27 5 32Z"/><text x="12" y="9">N</text></svg><div><span id="barkm"></span><i id="bar"></i></div></div>
+    <output class="coords" id="coords" aria-hidden="true"></output>
+    <nav class="profile" id="profile" aria-label="Journey stops" hidden>
+      <button type="button" id="play" aria-pressed="false"><span>Play the journey</span></button>
+      <div class="track" id="track"></div>
+    </nav>
+  </div>
+
+  <div class="flow">
+    <section class="hero step" data-stop="0" aria-labelledby="name">
+      <h1 id="name">Muhammad Wahaj Qamar Khan</h1>
+      <p class="role">GIS Manager | ATSE</p>
+      <p class="skill">Python Automation | Cadastral Mapping | GIS &amp; Remote Sensing | Flood Mapping | Web GIS</p>
+      <p class="lede">I find the repeated manual steps in GIS work and replace them with Python.</p>
+      <p>GIS professional with 5+ years of experience in Python automation, geodatabase management and spatial data quality, including 3+ years in Saudi Arabia. I now lead a GIS team in Islamabad.</p>
+      <p class="acts"><a class="btn" href="#journey">Follow the journey</a> <a class="btn quiet" href="#record">Read the short version</a></p>
+      <p class="fine">The ground is real elevation data. The satellite is NASA's Terra, and the strip is what its MODIS sensor saw.<span class="drag"> Drag the map to turn it.</span></p>
+    </section>
+
+    <section class="auto" id="automation" aria-labelledby="auto-h">
+      <div class="wrap">
+        <div class="auto-head">
+          <h2 id="auto-h">Five errors are hidden in these 48 parcels</h2>
+          <p>Mark the ones you can spot by eye. Then run the checks.</p>
+        </div>
+        <div class="qa">
+          <div class="qa-map">
+            <svg id="parcels" viewBox="-6 -6 812 512" tabindex="0" role="application" aria-label="Parcel map. Use the arrow keys to move between parcels and Enter to mark one." aria-describedby="qa-info"></svg>
+            <ul class="legend" id="legend"></ul>
+            <noscript>Turn on JavaScript to try the parcel checks.</noscript>
+          </div>
+          <div class="qa-side">
+            <div class="qa-btns">
+              <button type="button" class="btn" id="run">Run the checks</button>
+              <button type="button" class="btn quiet" id="fix" hidden>Correct and check again</button>
+              <button type="button" class="btn quiet" id="again" hidden>Start again</button>
+            </div>
+            <p id="qa-info" class="qa-info" aria-live="polite">Select a parcel to see its record.</p>
+            <ol id="findings" class="findings"></ol>
+          </div>
+        </div>
+        <p class="fine">The parcels are made up for this demo. The topology and attribute checks are real and run in your browser.</p>
+        <div class="proof">
+          <h3>At work: automation and data quality</h3>
+          <dl>
+            <div><dt>Millions of features</dt><dd>Automated recurring quality checks in Python (ArcPy) and validated 7 cadastral GIS layers for the World Bank-funded PULSE land project in Punjab.</dd></div>
+            <div><dt>Promoted within 4 months</dt><dd>Wrote ArcPy scripts to automate QA/QC of cadastral maps for the Survey of Pakistan, and joined the Automation Task Team.</dd></div>
+            <div><dt>From script to flood model</dt><dd>Built a flood hazard and exposure pipeline in Python on Microsoft Planetary Computer, and automated HEC-RAS 2D runs.</dd></div>
+            <div><dt>Databases kept to schema</dt><dd>Maintained district-scale land record databases in Saudi Arabia to the municipal schema, and tuned spatial queries in PostgreSQL.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <div id="journey" class="journey">
+      <h2 class="vh">The journey</h2>
+      <section class="step" id="stop-1" data-stop="1">
+        <p class="when">Sep 2016 to Sep 2020</p>
+        <h3>BSc Space Science, Remote Sensing &amp; GIS</h3>
+        <p class="org">Institute of Space Technology (IST), Islamabad</p>
+        <p>My thesis mapped geological lineaments across the Potohar Plateau with Sentinel-1 radar and Sentinel-2 optical imagery, using PCA, edge detection and spectral compositing.</p>
+        <p class="seen">On the map: slope, darker where the ground is steeper. It brings out the ridges of the Potohar and the Salt Range.</p>
+      </section>
+      <section class="step" id="stop-2" data-stop="2">
+        <p class="when">Sep 2020 to Dec 2020</p>
+        <h3>GIS &amp; Data Analyst Trainee (Remote)</h3>
+        <p class="org">Field Trend, California, United States</p>
+        <p>Tuned PostgreSQL spatial queries, and automated processes and spatial data extraction in Python.</p>
+        <p class="seen">On the map: the whole scene as the MODIS sensor saw it on 12 October 2025.</p>
+      </section>
+      <section class="step" id="stop-3" data-stop="3">
+        <p class="when">Dec 2020 to Feb 2021</p>
+        <h3>Remote Sensing &amp; GIS Intern</h3>
+        <p class="org">Pakistan Meteorological Department (PMD), Islamabad</p>
+        <p>Analysed MODIS snow cover time series in Python and MATLAB, co-developed an open-source snow cover tool, and delineated the Hunza and Tarbela watersheds from elevation models.</p>
+        <p class="seen">On the map: MODIS false colour (bands 7-2-1), where snow and ice turn cyan. The dark line is the Hunza basin, about 13,800 km², delineated from the elevation data.</p>
+      </section>
+      <section class="step" id="stop-4" data-stop="4">
+        <p class="when">Jun 2021 to Dec 2021</p>
+        <h3>GIS Assistant, then GIS Associate</h3>
+        <p class="org">TechGIS / GreenAge Services, Islamabad</p>
+        <p>Wrote ArcPy scripts to automate QA/QC of cadastral maps for the Survey of Pakistan. Joined the Automation Task Team and was promoted to GIS Associate within 4 months.</p>
+        <p class="seen">On the map: Islamabad, below the Margalla Hills.</p>
+      </section>
+      <section class="step" id="stop-5" data-stop="5">
+        <p class="when">Jan 2022 to Mar 2025</p>
+        <h3>GIS Specialist</h3>
+        <p class="org">Al Bukayriyah Governorate Municipality, Qassim, Saudi Arabia</p>
+        <p>Maintained district-scale land record databases and kept data to the municipal schema for engineering teams. Carried out GPS land surveys, and mapped utilities, infrastructure and land records in ArcGIS and AutoCAD.</p>
+        <p class="seen">On the map: false colour, with the farms of Qassim in green and sand dunes to the north and east. This block is drawn closer than it is: Al Bukayriyah is about 2,900 km from Islamabad.</p>
+      </section>
+      <section class="step" id="stop-6" data-stop="6">
+        <p class="when">May 2025 to Sep 2025</p>
+        <h3>GIS Quality Control Specialist, PULSE Project</h3>
+        <p class="org">Country Survey &amp; Mapping Services (CSMS), Lahore</p>
+        <p>Automated recurring quality checks in Python (ArcPy) and validated 7 cadastral GIS layers covering millions of features. Built QA/QC checklists, reported errors to digitisers and re-checked each correction before closing it.</p>
+        <p class="seen">On the map: false colour, with the irrigated plains around Lahore in bright green.</p>
+      </section>
+      <section class="step" id="stop-7" data-stop="7">
+        <p class="when">Sep 2025 to Jun 2026</p>
+        <h3>GIS District Manager, PULSE Project</h3>
+        <p class="org">Country Survey &amp; Mapping Services (CSMS), Mianwali</p>
+        <p>Managed survey operations for the World Bank-funded Punjab Urban Land Systems Enhancement (PULSE) project in 3 tehsils of Mianwali, and ran QA/QC on field data. Worked with Assistant Commissioners, Tehsildars, revenue staff and communities.</p>
+        <p class="seen">On the map: Mianwali, where the Indus leaves the hills, in false colour.</p>
+      </section>
+      <section class="step" id="stop-8" data-stop="8">
+        <p class="when">Sep 2026 to Present</p>
+        <h3>GIS Manager</h3>
+        <p class="org">Aero Tech Solutions &amp; Engineering (Pvt.) Ltd (ATSE), Islamabad</p>
+        <p>I lead the GIS team: assign and guide members' tasks and keep deliverables on schedule. For the Hunza basin I built an automated pipeline in Python that maps glacial lake outburst flood (GLOF) hazard and exposure from 2000 to 2025.</p>
+        <p class="seen">On the map: the Hunza basin in true colour.</p>
+      </section>
+      <section class="step" id="stop-9" data-stop="9">
+        <p class="when">Sep 2026 to Present</p>
+        <h3>Rivers and Reservoirs</h3>
+        <p class="org">Also at ATSE, Islamabad</p>
+        <p>I build hydrological models in Google Earth Engine (GEE), and assess the useful life of Mangla Reservoir from the sediment its catchment yields.</p>
+        <p class="seen">On the map: Mangla Reservoir, dark in false colour, and the line of its whole catchment, about 33,500 km², delineated from the elevation data.</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<section class="record" id="record" aria-labelledby="rec-h">
+  <div class="wrap">
+    <h2 id="rec-h">Experience at a glance</h2>
+    <table>
+      <thead><tr><th scope="col">Dates</th><th scope="col">Role</th><th scope="col">Organisation</th></tr></thead>
+      <tbody>
+        <tr><td>Sep 2026 to Present</td><th scope="row">GIS Manager</th><td>Aero Tech Solutions &amp; Engineering (Pvt.) Ltd (ATSE), Islamabad</td></tr>
+        <tr><td>Sep 2025 to Jun 2026</td><th scope="row">GIS District Manager, PULSE Project</th><td>Country Survey &amp; Mapping Services (Pvt.) Ltd (CSMS), Mianwali</td></tr>
+        <tr><td>May 2025 to Sep 2025</td><th scope="row">GIS Quality Control Specialist, PULSE Project</th><td>Country Survey &amp; Mapping Services (Pvt.) Ltd (CSMS), Lahore</td></tr>
+        <tr><td>Jan 2022 to Mar 2025</td><th scope="row">GIS Specialist</th><td>Al Bukayriyah Governorate Municipality, Qassim, Saudi Arabia</td></tr>
+        <tr><td>Jun 2021 to Dec 2021</td><th scope="row">GIS Assistant / GIS Associate</th><td>TechGIS / GreenAge Services, Islamabad</td></tr>
+        <tr><td>Dec 2020 to Feb 2021</td><th scope="row">Remote Sensing &amp; GIS Intern</th><td>Pakistan Meteorological Department (PMD), Islamabad</td></tr>
+        <tr><td>Sep 2020 to Dec 2020</td><th scope="row">GIS &amp; Data Analyst Trainee (Remote)</th><td>Field Trend, California, United States</td></tr>
+      </tbody>
+    </table>
+    <div class="cols">
+      <div>
+        <h3>Skills</h3>
+        <dl class="skills">
+          <div><dt>Python automation</dt><dd>ArcPy, NumPy and Pandas scripts for batch geoprocessing, QA/QC and data processing pipelines</dd></div>
+          <div><dt>Databases</dt><dd>Geodatabase management; topology, attribute and schema checks; query tuning in PostgreSQL/PostGIS</dd></div>
+          <div><dt>GIS software</dt><dd>ArcGIS Pro and ArcGIS 10.x, QGIS, AutoCAD; ArcGIS Online and Dashboards (Esri MOOC training)</dd></div>
+          <div><dt>Artificial intelligence</dt><dd>Machine learning in Python with scikit-learn; AI assistants (ChatGPT, Claude)</dd></div>
+          <div><dt>Web GIS</dt><dd>Leaflet and Mapbox web maps with JavaScript and GeoJSON</dd></div>
+          <div><dt>Remote sensing</dt><dd>Sentinel-1/2, Landsat and MODIS in ENVI, ESA SNAP and Google Earth Engine; lineament mapping</dd></div>
+          <div><dt>Flood and terrain</dt><dd>HEC-RAS 2D, watershed delineation from elevation models</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>Education</h3>
+        <p>BSc Space Science, Remote Sensing &amp; GIS<br>Institute of Space Technology (IST), Islamabad, Sep 2016 to Sep 2020</p>
+        <h3>Certifications</h3>
+        <ul>
+          <li>Esri MOOC: Going Places with Spatial Analysis (2022)</li>
+          <li>Esri MOOC: Spatial Data Science: The New Frontier in Analytics (2020)</li>
+          <li>NASA ARSET: Forest Mapping and Monitoring with SAR Data (2020)</li>
+        </ul>
+        <h3>Languages</h3>
+        <ul>
+          <li>English: C2</li>
+          <li>Urdu: Native</li>
+          <li>Arabic: A2 listening, A1 speaking</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="con-h">
+  <div class="wrap">
+    <h2 id="con-h">Do you have GIS work with too many manual steps?</h2>
+    <p>I would like to hear about it.</p>
+    <p><a class="btn" href="https://www.linkedin.com/in/muhammad-wahaj-qamar-khan-3b78a379/" target="_blank" rel="noopener">Message me on LinkedIn</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Terrain: Terrain Tiles by Mapzen on the AWS Open Data registry, using SRTM and GMTED2010 data courtesy of the U.S. Geological Survey. Heights are drawn about 3.5 times larger than life.</p>
+    <p>Imagery: MODIS on Terra, 12 October 2025 (Pakistan) and 5 March 2024 (Saudi Arabia), from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).</p>
+    <p>Satellite: NASA's 3D model of Terra, simplified for the web. It is not drawn to scale: Terra flies about 700 km up, and MODIS images a strip 2,330 km wide.</p>
+    <p>Typeface: Archivo, SIL Open Font License.</p>
+  </div>
+</footer>
+<script src="data.js" defer></script>
+<script src="map.js" defer></script>
+<script src="parcels.js" defer></script>
+</body>
+</html>
